@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZINA STONE | كتالوج الجرانيت والرخام الفاخر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800;900&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================================================
+       1. WARM MARBLE & METALLIC GOLD DESIGN TOKENS
+       ======================================================================== */
+    :root {
+      --marble-bg: #f6f2ea;
+      --marble-surface: #fffdf9;
+      --marble-elevated: #efe8da;
+
+      --ink-charcoal: #1c1b18;
+      --ink-slate: #2c2924;
+      --ink-muted: #635c50;
+
+      --gold-primary: #c89d3c;
+      --gold-bright: #e6c36a;
+      --gold-deep: #8c6216;
+      --gold-foil: linear-gradient(135deg, #8c6216 0%, #e6c36a 42%, #c89d3c 72%, #754e0b 100%);
+
+      --border-gold: 1px solid rgba(184, 138, 44, 0.28);
+      --border-gold-strong: 1.5px solid rgba(184, 138, 44, 0.65);
+
+      --shadow-card: 0 12px 32px rgba(38, 30, 14, 0.07), 0 2px 8px rgba(38, 30, 14, 0.04);
+      --shadow-card-hover: 0 24px 48px rgba(38, 30, 14, 0.14), 0 0 24px rgba(200, 157, 60, 0.22);
+      --shadow-modal: 0 30px 80px rgba(20, 16, 8, 0.35);
+
+      --font-ar: 'Cairo', sans-serif;
+      --font-royal: 'Amiri', serif;
+      --font-en: 'Cinzel', serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ========================================================================
+       2. RESET, MARBLE TEXTURE BACKDROP & SCROLL PROGRESS
+       ======================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--marble-bg);
+      color: var(--ink-charcoal);
+      font-family: var(--font-ar);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(230, 195, 106, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(200, 157, 60, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(168, 121, 34, 0.09) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='marbleVeins'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='11' result='noise'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0.72  0 1 0 0 0.62  0 0 1 0 0.42  0 0 0 0.08 0' in='noise'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23marbleVeins)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: var(--gold-primary);
+      color: #fffdf9;
+    }
+
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 1200;
+      background: rgba(184, 138, 44, 0.12);
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-foil);
+      box-shadow: 0 0 10px rgba(200, 157, 60, 0.65);
+      transition: width 0.1s linear;
+    }
+
+    /* ========================================================================
+       3. TYPOGRAPHY & GOLD FOIL ACCENTS
+       ======================================================================== */
+    .gold-text {
+      background: var(--gold-foil);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldFlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes goldFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 1rem auto;
+      color: var(--gold-primary);
+      font-size: 0.95rem;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    /* ========================================================================
+       4. STICKY MARBLE NAVBAR (LOGO + SEARCH)
+       ======================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      padding: 0.85rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      background: rgba(246, 242, 234, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: var(--border-gold);
+      transition: padding 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), background 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 0.62rem 5%;
+      background: rgba(255, 253, 249, 0.94);
+      box-shadow: 0 8px 28px rgba(38, 30, 14, 0.08);
+    }
+
+    .brand-trigger {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .brand-trigger:active {
+      transform: scale(0.96);
+    }
+
+    .logo-slot {
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--marble-surface);
+    }
+
+    .logo-slot img,
+    .logo-slot svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-logo {
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 4px 14px rgba(140, 98, 22, 0.22);
+      transition: transform 0.45s var(--ease-spring), box-shadow 0.35s ease;
+    }
+
+    .brand-trigger:hover .nav-logo {
+      transform: rotate(8deg) scale(1.04);
+      box-shadow: 0 6px 20px rgba(200, 157, 60, 0.4);
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name-en {
+      font-family: var(--font-en);
+      font-weight: 900;
+      font-size: 1.32rem;
+      letter-spacing: 2.5px;
+      line-height: 1.1;
+    }
+
+    .brand-name-ar {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 44px 11px 18px;
+      border-radius: 999px;
+      border: var(--border-gold);
+      background: var(--marble-surface);
+      color: var(--ink-charcoal);
+      font-family: var(--font-ar);
+      font-size: 0.94rem;
+      outline: none;
+      box-shadow: inset 0 2px 6px rgba(38, 30, 14, 0.04);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .search-input::placeholder {
+      color: #8f8676;
+    }
+
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 4px rgba(200, 157, 60, 0.16), 0 8px 20px rgba(38, 30, 14, 0.06);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-deep);
+      pointer-events: none;
+      display: flex;
+    }
+
+    /* ========================================================================
+       5. CATALOG HERO SHOWCASE (MARBLE & GOLD MEDALLION)
+       ======================================================================== */
+    .catalog-hero {
+      padding: 3.4rem 5% 2.4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-medallion-stage {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.4rem;
+      perspective: 900px;
+    }
+
+    .hero-medallion-card {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      padding: 5px;
+      background: var(--gold-foil);
+      box-shadow:
+        0 18px 40px rgba(140, 98, 22, 0.24),
+        0 0 0 8px rgba(200, 157, 60, 0.1);
+      transform-style: preserve-3d;
+      transition: transform 0.22s var(--ease-out-expo), box-shadow 0.35s ease;
+      animation: floatMedallion 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatMedallion {
+      0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+      50% { transform: translateY(-7px) rotateX(3deg) rotateY(-3deg); }
+    }
+
+    .hero-medallion-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--marble-surface);
+      border: 2px solid rgba(255, 253, 249, 0.85);
+    }
+
+    .hero-kicker {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      letter-spacing: 3.5px;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUpEnter 0.8s var(--ease-out-expo) 0.1s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-royal);
+      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink-charcoal);
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUpEnter 0.85s var(--ease-out-expo) 0.22s forwards;
+    }
+
+    .hero-subtitle {
+      max-width: 640px;
+      margin: 0.4rem auto 0;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUpEnter 0.85s var(--ease-out-expo) 0.34s forwards;
+    }
+
+    @keyframes fadeUpEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========================================================================
+       6. FILTER TABS & CATALOG GRID
+       ======================================================================== */
+    .catalog-section {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1rem 5% 4.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+      padding: 0.85rem 1.1rem;
+      background: rgba(255, 253, 249, 0.78);
+      backdrop-filter: blur(12px);
+      border: var(--border-gold);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-tab {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 138, 44, 0.25);
+      background: transparent;
+      color: var(--ink-slate);
+      font-family: var(--font-ar);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .filter-tab:hover {
+      border-color: var(--gold-primary);
+      background: rgba(200, 157, 60, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .filter-tab.active {
+      background: var(--gold-foil);
+      color: #fffdf9;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(140, 98, 22, 0.28);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .catalog-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sync-status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(200, 157, 60, 0.12);
+      border: 1px solid rgba(184, 138, 44, 0.25);
+    }
+
+    .catalog-counter {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--marble-elevated);
+      border: 1px solid rgba(184, 138, 44, 0.2);
+    }
+
+    .catalog-counter strong {
+      color: var(--gold-deep);
+      font-family: var(--font-en);
+      font-size: 1rem;
+    }
+
+    .stone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 1.85rem;
+    }
+
+    .stone-card {
+      position: relative;
+      background: var(--marble-surface);
+      border: var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition:
+        opacity 0.65s var(--ease-out-expo),
+        transform 0.45s var(--ease-out-expo),
+        box-shadow 0.4s var(--ease-out-expo),
+        border-color 0.35s ease;
+      transition-delay: var(--stagger, 0ms);
+    }
+
+    .stone-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .stone-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-card-hover);
+      transition-delay: 0ms;
+    }
+
+    .card-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(230, 195, 106, 0.22),
+        rgba(200, 157, 60, 0.06) 45%,
+        transparent 75%
+      );
+    }
+
+    .stone-card:hover .card-spotlight {
+      opacity: 1;
+    }
+
+    .stone-surface {
+      position: relative;
+      height: 225px;
+      overflow: hidden;
+      background: #e6dfd1;
+      border-bottom: var(--border-gold);
+    }
+
+    .stone-surface img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .stone-card:hover .stone-surface img {
+      transform: scale(1.06);
+    }
+
+    .tex-aswan-black {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255,255,255,0.16) 1px, transparent 2px),
+        radial-gradient(circle at 72% 64%, rgba(230,195,106,0.18) 1px, transparent 2.5px),
+        linear-gradient(135deg, #121216 0%, #232229 52%, #0e0e12 100%);
+      background-size: 22px 22px, 34px 34px, 100% 100%;
+    }
+
+    .tex-royal-red {
+      background:
+        radial-gradient(circle at 35% 40%, #9e3229 2px, transparent 4.5px),
+        radial-gradient(circle at 75% 25%, #261615 2px, transparent 5px),
+        linear-gradient(135deg, #5c1b16 0%, #8c2c24 52%, #47130f 100%);
+      background-size: 18px 18px, 26px 26px, 100% 100%;
+    }
+
+    .tex-gandola {
+      background:
+        radial-gradient(circle at 30% 50%, #e5dec9 2px, transparent 4px),
+        radial-gradient(circle at 68% 35%, #2b2a2f 2px, transparent 4px),
+        linear-gradient(135deg, #5a5862 0%, #7d7985 50%, #45434c 100%);
+      background-size: 16px 16px, 22px 22px, 100% 100%;
+    }
+
+    .tex-halayeb {
+      background:
+        radial-gradient(circle at 25% 25%, #2a292e 1.5px, transparent 3px),
+        radial-gradient(circle at 70% 70%, #8c8475 2px, transparent 4px),
+        linear-gradient(135deg, #ddd6c7 0%, #efe9dc 50%, #c8bfa9 100%);
+      background-size: 15px 15px, 22px 22px, 100% 100%;
+    }
+
+    .tex-verdi-green {
+      background:
+        radial-gradient(circle at 35% 45%, #34d399 1px, transparent 3px),
+        linear-gradient(135deg, #133b2e 0%, #1f5c48 52%, #0e2b21 100%);
+      background-size: 20px 20px, 100% 100%;
+    }
+
+    .tex-new-imperial {
+      background:
+        radial-gradient(circle at 50% 50%, #f59e0b 1.5px, transparent 3.5px),
+        linear-gradient(135deg, #6e3119 0%, #a84b26 52%, #4d2110 100%);
+      background-size: 19px 19px, 100% 100%;
+    }
+
+    .stone-surface::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -130%;
+      width: 75%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(255, 250, 235, 0.34), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.75s var(--ease-out-expo);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .stone-card:hover .stone-surface::after {
+      left: 150%;
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--ink-charcoal);
+      border: 1px solid rgba(184, 138, 44, 0.45);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .discount-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.35);
+      letter-spacing: 0.3px;
+    }
+
+    .stone-body {
+      padding: 1.35rem 1.4rem 1.45rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stone-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .stone-name {
+      font-family: var(--font-royal);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      line-height: 1.25;
+    }
+
+    .stone-code {
+      font-family: var(--font-en);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 1.2px;
+      background: rgba(200, 157, 60, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .stone-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.9rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.65rem;
+    }
+
+    .stone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.1rem;
+    }
+
+    .stone-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--marble-elevated);
+      color: var(--ink-slate);
+      border: 1px solid rgba(184, 138, 44, 0.2);
+    }
+
+    .stone-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px dashed rgba(184, 138, 44, 0.3);
+    }
+
+    .price-label {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: #9a9080;
+      text-decoration: line-through;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .price-current {
+      font-family: var(--font-en);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold-deep);
+    }
+
+    .price-current.has-discount {
+      color: #b91c1c;
+    }
+
+    .price-unit {
+      font-family: var(--font-ar);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .inspect-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(200, 157, 60, 0.12);
+      border: 1px solid rgba(200, 157, 60, 0.3);
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .stone-card:hover .inspect-pill {
+      background: var(--gold-foil);
+      color: #fffdf9;
+      border-color: transparent;
+      transform: translateX(-2px);
+    }
+
+    .empty-catalog {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--marble-surface);
+      border: var(--border-gold);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ========================================================================
+       7. MINIMAL MARBLE & GOLD FOOTER
+       ======================================================================== */
+    .footer {
+      background: var(--marble-elevated);
+      border-top: var(--border-gold-strong);
+      padding: 1.5rem 5%;
+    }
+
+    .footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .footer-logo {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--gold-primary);
+    }
+
+    /* ========================================================================
+       8. MODALS (QUICK VIEW + HIDDEN ADMIN PANEL)
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(24, 20, 13, 0.62);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--marble-surface);
+      border: var(--border-gold-strong);
+      border-radius: 22px;
+      box-shadow: var(--shadow-modal);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-panel.narrow {
+      max-width: 440px;
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 1.6rem;
+      background: var(--marble-elevated);
+      border-bottom: var(--border-gold);
+    }
+
+    .modal-title {
+      font-family: var(--font-royal);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 138, 44, 0.35);
+      background: var(--marble-surface);
+      color: var(--ink-charcoal);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .modal-body {
+      padding: 1.6rem;
+    }
+
+    .qv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .qv-visual {
+      height: 290px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: var(--border-gold-strong);
+      position: relative;
+      box-shadow: var(--shadow-card);
+    }
+
+    .qv-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .qv-specs-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      margin: 1rem 0 1.3rem;
+    }
+
+    .qv-spec-box {
+      background: var(--marble-elevated);
+      border: 1px solid rgba(184, 138, 44, 0.22);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .qv-spec-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .qv-spec-box strong {
+      font-size: 0.92rem;
+      color: var(--ink-charcoal);
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.85rem;
+      border-bottom: var(--border-gold);
+    }
+
+    .admin-tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 138, 44, 0.3);
+      background: var(--marble-elevated);
+      color: var(--ink-slate);
+      font-family: var(--font-ar);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--gold-foil);
+      color: #fffdf9;
+      border-color: transparent;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+    }
+
+    .royal-input,
+    .royal-select,
+    .royal-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 138, 44, 0.35);
+      background: #ffffff;
+      color: var(--ink-charcoal);
+      font-family: var(--font-ar);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .royal-input:focus,
+    .royal-select:focus,
+    .royal-textarea:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(200, 157, 60, 0.16);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 11px;
+      border: 1px solid rgba(184, 138, 44, 0.45);
+      background: var(--marble-elevated);
+      color: var(--ink-charcoal);
+      font-family: var(--font-ar);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      border-color: var(--gold-primary);
+      background: rgba(200, 157, 60, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-gold-primary {
+      background: var(--gold-foil);
+      color: #fffdf9;
+      border: none;
+      box-shadow: 0 6px 18px rgba(140, 98, 22, 0.25);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-gold-primary:hover {
+      box-shadow: 0 8px 22px rgba(140, 98, 22, 0.38);
+    }
+
+    .admin-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: var(--marble-elevated);
+      border: 1px solid rgba(184, 138, 44, 0.25);
+    }
+
+    .admin-row-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-primary);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .admin-row-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(184, 138, 44, 0.35);
+      background: #ffffff;
+      color: var(--ink-charcoal);
+      font-family: var(--font-ar);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: rgba(200, 157, 60, 0.16);
+    }
+
+    .btn-mini.danger {
+      color: #b91c1c;
+      border-color: rgba(185, 28, 28, 0.35);
+      background: #fef2f2;
+    }
+
+    .btn-mini.danger:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 3000;
+      background: var(--ink-charcoal);
+      color: #fffdf9;
+      border: 1px solid var(--gold-bright);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(20, 16, 8, 0.32);
+      opacity: 0;
+      transition: transform 0.38s var(--ease-out-expo), opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .qv-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        flex-wrap: wrap;
+        padding: 0.75rem 4%;
+      }
+      .search-box {
+        max-width: 100%;
+        order: 3;
+        flex-basis: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Gold Scroll Progress Bar -->
+  <div class="scroll-progress-wrap">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ========================================================================
+       1. NAVBAR (ZINA STONE LOGO + LIVE SEARCH)
+       ======================================================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="brand-trigger" id="navBrandTrigger" title="ZINA STONE">
+      <div class="logo-slot nav-logo" data-brand-logo-slot></div>
+      <div class="brand-titles">
+        <span class="brand-name-en gold-text" id="navStoreName">ZINA STONE</span>
+        <span class="brand-name-ar" id="navStoreSub">كتالوج الجرانيت الفاخر</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ابحث باسم الخامة أو الكود الإنجليزي (مثال: أسود، ASWAN، حلايب)..."
+        aria-label="بحث في الكتالوج"
+      />
+      <span class="search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       2. HERO MEDALLION & CATALOG TITLE
+       ======================================================================== -->
+  <header class="catalog-hero">
+    <div class="hero-medallion-stage">
+      <div class="hero-medallion-card" id="heroMedallionCard">
+        <div class="hero-medallion-inner">
+          <div class="logo-slot" style="width: 100%; height: 100%;" data-brand-logo-slot></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-kicker">ZINA STONE • LUXURY STONE CATALOG</div>
+    <h1 class="hero-title">مجموعة <span class="gold-text" id="heroStoreTitle">زينا ستون</span> للجرانيت والرخام</h1>
+    <div class="ornament-divider">❖</div>
+    <p class="hero-subtitle">
+      تشكيلة خامات الجرانيت والرخام المحدثة مباشرة من قاعدة البيانات السحابية.
+    </p>
+  </header>
+
+  <!-- ========================================================================
+       3. FILTER TABS & PRODUCT GRID
+       ======================================================================== -->
+  <main class="catalog-section">
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">الكل</button>
+        <button class="filter-tab" data-filter="dark">جرانيت أسود وداكن</button>
+        <button class="filter-tab" data-filter="red">جرانيت أحمر ملكي</button>
+        <button class="filter-tab" data-filter="gray">جرانيت رمادي وأخضر</button>
+        <button class="filter-tab" data-filter="offers">عروض وخصومات</button>
+      </div>
+      <div class="catalog-meta-right">
+        <span class="sync-status-pill" id="syncStatusPill">جاري المزامنة...</span>
+        <button type="button" class="btn-mini" id="refreshCatalogBtn">تحديث</button>
+        <div class="catalog-counter">
+          الخامات المعروضة: <strong id="visibleCount">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="stone-grid" id="stoneGrid"></div>
+  </main>
+
+  <!-- ========================================================================
+       4. MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand" id="footerBrandTrigger">
+        <div class="logo-slot footer-logo" data-brand-logo-slot></div>
+        <span style="font-weight: 700; color: var(--ink-charcoal);">
+          <span class="gold-text" style="font-family: var(--font-en); font-weight: 900;">ZINA STONE</span> — كتالوج الخامات
+        </span>
+      </div>
+      <span style="font-size: 0.82rem; color: var(--ink-muted); font-family: var(--font-en); letter-spacing: 1.5px;">
+        MARBLE &amp; GRANITE COLLECTION
+      </span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       5. QUICK VIEW MODAL (INSPECT STONE DETAILS)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="quickViewBackdrop" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title" id="qvTitle">تفاصيل الخامة</h2>
+        <button class="modal-close" id="closeQuickViewBtn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body" id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. HIDDEN ADMIN PIN MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="pinModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <h2 class="modal-title" id="pinModalTitle">دخول الإدارة</h2>
+        <button class="modal-close" id="closePinModalBtn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="pinForm">
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label" for="adminPinInput">أدخل رمز المرور السري</label>
+            <input
+              type="password"
+              id="adminPinInput"
+              class="royal-input"
+              placeholder="••••"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-gold btn-gold-primary" style="width: 100%;">فتح لوحة الإدارة</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       7. HIDDEN ADMIN MANAGEMENT MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="adminModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title" id="adminModalTitle">إدارة كتالوج ZINA STONE والخصومات</h2>
+        <button class="modal-close" id="closeAdminModalBtn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" data-tab="tabProducts">المنتجات والخصومات</button>
+          <button class="admin-tab-btn" data-tab="tabForm" id="tabFormBtn">إضافة / تعديل منتج</button>
+          <button class="admin-tab-btn" data-tab="tabBranding">الشعار وقاعدة البيانات</button>
+        </div>
+
+        <!-- TAB 1: PRODUCTS & QUICK DISCOUNTS -->
+        <div id="tabProducts" class="admin-tab-pane">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+            <span style="font-size: 0.88rem; color: var(--ink-muted);">
+              إضافة وتعديل وحذف المنتجات وتطبيق الخصومات وحفظها مباشرة في Google Sheets و Google Drive.
+            </span>
+            <button type="button" class="btn-gold btn-gold-primary" id="openNewProductFormBtn">+ منتج جديد</button>
+          </div>
+          <div class="admin-list" id="adminProductList"></div>
+        </div>
+
+        <!-- TAB 2: ADD / EDIT PRODUCT FORM -->
+        <div id="tabForm" class="admin-tab-pane" style="display: none;">
+          <form id="productForm">
+            <input type="hidden" id="editProductId" />
+            <input type="hidden" id="existingProductImageUrl" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="prodNameAr">اسم الخامة بالعربية *</label>
+                <input type="text" id="prodNameAr" class="royal-input" placeholder="مثال: أسود أسواني فاخر" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodCodeEn">الكود الإنجليزي *</label>
+                <input type="text" id="prodCodeEn" class="royal-input" style="direction: ltr;" placeholder="ASWAN BLACK" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodCategory">التصنيف *</label>
+                <select id="prodCategory" class="royal-select">
+                  <option value="dark">جرانيت أسود وداكن</option>
+                  <option value="red">جرانيت أحمر ملكي</option>
+                  <option value="gray">جرانيت رمادي وأخضر</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodBadge">شارة مميزة (اختياري)</label>
+                <input type="text" id="prodBadge" class="royal-input" placeholder="مثال: الأكثر طلباً، إصدار خاص" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodPrice">السعر للمتر المربع *</label>
+                <input type="number" id="prodPrice" class="royal-input" min="0" step="any" placeholder="1450" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodDiscount">نسبة الخصم (%)</label>
+                <input type="number" id="prodDiscount" class="royal-input" min="0" max="95" step="1" value="0" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodFinish">التشطيب (Finish)</label>
+                <input type="text" id="prodFinish" class="royal-input" placeholder="لامع مرآة / فليم" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodThickness">السمك والمقاسات</label>
+                <input type="text" id="prodThickness" class="royal-input" placeholder="سمك 2 - 3 سم" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodOrigin">المنشأ / المحجر</label>
+                <input type="text" id="prodOrigin" class="royal-input" placeholder="محاجر أسوان - مصر" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodTexture">خامة حجرية افتراضية (عند عدم وجود صورة)</label>
+                <select id="prodTexture" class="royal-select">
+                  <option value="tex-aswan-black">أسود أسواني</option>
+                  <option value="tex-royal-red">أحمر فرعوني</option>
+                  <option value="tex-gandola">جندولا رمادي</option>
+                  <option value="tex-halayeb">حلايب فاتح</option>
+                  <option value="tex-verdi-green">فيردي أخضر</option>
+                  <option value="tex-new-imperial">إمبريال بني</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="prodImageFile">رفع صورة المنتج (تُرفع إلى Google Drive ويُحفظ رابطها في Google Sheets)</label>
+                <input type="file" id="prodImageFile" class="royal-input" accept="image/*" />
+                <div id="prodImagePreviewWrap" style="display: none; margin-top: 0.6rem; align-items: center; gap: 12px;">
+                  <img id="prodImagePreview" src="" alt="معاينة الصورة" style="width: 76px; height: 76px; object-fit: cover; border-radius: 10px; border: 1px solid var(--gold-primary);" />
+                  <button type="button" class="btn-mini danger" id="clearProdImageBtn">إزالة الصورة</button>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="prodDesc">وصف الخامة</label>
+                <textarea id="prodDesc" class="royal-textarea" rows="3" placeholder="اكتب وصفاً مختصراً لخصائص الخامة واستخداماتها..."></textarea>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.3rem;">
+              <button type="button" class="btn-gold" id="resetFormBtn">تفريغ الحقول</button>
+              <button type="submit" class="btn-gold btn-gold-primary" id="saveProductSubmitBtn">حفظ الخامة في قاعدة البيانات</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: LOGO & GOOGLE SHEETS SETTINGS -->
+        <div id="tabBranding" class="admin-tab-pane" style="display: none;">
+          <div style="display: grid; gap: 1.25rem;">
+            <div style="background: var(--marble-elevated); padding: 1.15rem; border-radius: 14px; border: var(--border-gold);">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.45rem; color: var(--ink-charcoal);">رابط Google Apps Script Web App</h3>
+              <p style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.75rem;">
+                مرتبط تلقائياً برابط النشر الخاص بك ويمكن تعديله أو حفظه عند الحاجة.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+                <input
+                  type="url"
+                  id="scriptUrlInput"
+                  class="royal-input"
+                  style="direction: ltr; flex: 1; min-width: 240px;"
+                  placeholder="https://script.google.com/macros/s/.../exec"
+                />
+                <button type="button" class="btn-gold btn-gold-primary" id="saveScriptUrlBtn">حفظ ومزامنة</button>
+              </div>
+            </div>
+
+            <div style="background: var(--marble-elevated); padding: 1.15rem; border-radius: 14px; border: var(--border-gold);">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.45rem; color: var(--ink-charcoal);">رفع وتحديث شعار Zina Stone الدائري</h3>
+              <p style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.85rem;">
+                سيتم رفع الشعار إلى مجلد الصور في Google Drive وتحديث قيمة <code>logoUrl</code> في ورقة <code>Settings</code>.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+                <input type="file" id="logoUploadInput" class="royal-input" accept="image/*" style="max-width: 300px;" />
+                <button type="button" class="btn-mini" id="restoreDefaultLogoBtn">استعادة الشعار المدمج</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: GOOGLE SHEETS + DRIVE SYNC, CATALOG & HIDDEN ADMIN
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. DEFAULT WEB APP URL & EMBEDDED SVG EMBLEM
+         -------------------------------------------------------------------- */
+      const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxx-6BH_mF23QII8tiStDRGWXRzl2HpkJvbD1kQzUOcO1slSn7v8nSm5ivFJTaDDL8g/exec';
+
+      const EMBEDDED_LOGO_SVG = `
+        <svg viewBox="0 0 240 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Zina Stone Emblem">
+          <defs>
+            <radialGradient id="zsMarbleBase" cx="42%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fcfaf5"/>
+              <stop offset="55%" stop-color="#efe7d6"/>
+              <stop offset="100%" stop-color="#d6c7ad"/>
+            </radialGradient>
+            <linearGradient id="zsGoldBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8c6216"/>
+              <stop offset="28%" stop-color="#fae39c"/>
+              <stop offset="55%" stop-color="#c89d3c"/>
+              <stop offset="82%" stop-color="#f3d582"/>
+              <stop offset="100%" stop-color="#704b0b"/>
+            </linearGradient>
+            <linearGradient id="zsZFill" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#fffdf9"/>
+              <stop offset="50%" stop-color="#e8dec8"/>
+              <stop offset="100%" stop-color="#cfc1a5"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="115" fill="url(#zsGoldBevel)"/>
+          <circle cx="120" cy="120" r="107" fill="#4f3709"/>
+          <circle cx="120" cy="120" r="103" fill="url(#zsMarbleBase)"/>
+          <path d="M22 72 Q78 96 128 62 T218 88" fill="none" stroke="#2d2a26" stroke-width="2.2" opacity="0.22"/>
+          <path d="M28 166 Q92 142 146 174 T214 152" fill="none" stroke="#b88a2c" stroke-width="2" opacity="0.32"/>
+          <path d="M65 24 Q95 85 155 128 T195 214" fill="none" stroke="#c89d3c" stroke-width="1.4" opacity="0.25"/>
+          <circle cx="120" cy="120" r="95" fill="none" stroke="url(#zsGoldBevel)" stroke-width="3.5"/>
+          <path
+            d="M72 54 H168 V75 L103 134 H169 V154 H71 V133 L136 74 H72 Z"
+            fill="url(#zsZFill)"
+            stroke="url(#zsGoldBevel)"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <text
+            x="120"
+            y="184"
+            text-anchor="middle"
+            font-family="Cinzel, Georgia, serif"
+            font-weight="800"
+            font-size="25"
+            letter-spacing="1.2"
+            fill="#242019"
+            stroke="#c89d3c"
+            stroke-width="0.7"
+          >Zina Stone</text>
+          <line x1="58" y1="199" x2="108" y2="199" stroke="url(#zsGoldBevel)" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="120,192 127,199 120,206 113,199" fill="url(#zsGoldBevel)"/>
+          <line x1="132" y1="199" x2="182" y2="199" stroke="url(#zsGoldBevel)" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `;
+
+      /* --------------------------------------------------------------------
+         2. STORAGE KEYS & APPLICATION STATE (EMPTY DEFAULT CATALOG)
+         -------------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        SCRIPT_URL: 'zina_stone_script_url_v3',
+        PIN: 'zina_stone_admin_pin_v3',
+        CACHE: 'zina_stone_live_cache_v3'
+      };
+
+      let products = [];
+      let storeSettings = {
+        storeName: 'ZINA STONE',
+        storeSub: 'كتالوج الجرانيت الفاخر',
+        currency: 'ج.م / م²',
+        logoUrl: ''
+      };
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let activeAdminPin = '';
+
+      // Holds selected image file info for upload to Drive
+      let pendingProductImage = {
+        dataUrl: '',
+        name: '',
+        mimeType: 'image/jpeg',
+        removed: false
+      };
+
+      function getScriptUrl() {
+        return (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || DEFAULT_SCRIPT_URL).trim();
+      }
+
+      function setScriptUrl(url) {
+        localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, (url || DEFAULT_SCRIPT_URL).trim());
+      }
+
+      function setSyncStatus(text) {
+        const el = document.getElementById('syncStatusPill');
+        if (el) el.textContent = text;
+      }
+
+      function renderBrandLogos() {
+        const slots = document.querySelectorAll('[data-brand-logo-slot]');
+        slots.forEach(slot => {
+          if (storeSettings.logoUrl) {
+            slot.innerHTML = `<img src="${escapeAttr(storeSettings.logoUrl)}" alt="Zina Stone Logo" />`;
+          } else {
+            slot.innerHTML = EMBEDDED_LOGO_SVG;
+          }
+        });
+
+        if (storeSettings.storeName) {
+          document.getElementById('navStoreName').textContent = storeSettings.storeName;
+        }
+        if (storeSettings.storeSub) {
+          document.getElementById('navStoreSub').textContent = storeSettings.storeSub;
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         3. TOAST & FORMATTING HELPERS
+         -------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toastBox');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(str) {
+        return String(str ?? '').replace(/"/g, '&quot;');
+      }
+
+      function formatPrice(num) {
+        const val = Number(num) || 0;
+        return val.toLocaleString('ar-EG');
+      }
+
+      function computeDiscountedPrice(price, discount) {
+        const p = Number(price) || 0;
+        const d = Math.min(95, Math.max(0, Number(discount) || 0));
+        if (!d) return p;
+        return Math.round(p * (1 - d / 100));
+      }
+
+      function normalizeProductFromSheet(raw, index) {
+        const rawSpecs = raw.specs;
+        let specsArr = [];
+        if (Array.isArray(rawSpecs)) {
+          specsArr = rawSpecs.map(s => String(s).trim()).filter(Boolean);
+        } else if (typeof rawSpecs === 'string' && rawSpecs.trim()) {
+          specsArr = rawSpecs.split(/[,،|]/).map(s => s.trim()).filter(Boolean);
+        }
+
+        const price = parseFloat(raw.price) || 0;
+        const rawDisc = parseFloat(raw.discount) || 0;
+        const discount = rawDisc > 0 && rawDisc <= 1 ? Math.round(rawDisc * 100) : Math.min(95, Math.max(0, rawDisc));
+
+        return {
+          id: String(raw.id || 'stone-' + (index + 1)).trim(),
+          nameAr: String(raw.nameAr || '').trim(),
+          codeEn: String(raw.nameEn || raw.codeEn || '').trim(),
+          category: String(raw.category || 'dark').trim(),
+          badge: String(raw.badge || '').trim(),
+          desc: String(raw.desc || '').trim(),
+          price: price,
+          discount: discount,
+          image: String(raw.image || '').trim(),
+          specs: specsArr,
+          finish: specsArr[0] || '',
+          thickness: specsArr[1] || '',
+          origin: specsArr[2] || '',
+          textureClass: String(raw.textureClass || 'tex-aswan-black').trim(),
+          finalPrice: raw.finalPrice !== undefined && raw.finalPrice !== '' ? parseFloat(raw.finalPrice) : computeDiscountedPrice(price, discount)
+        };
+      }
+
+      /* --------------------------------------------------------------------
+         4. GOOGLE APPS SCRIPT API (GET & POST)
+         -------------------------------------------------------------------- */
+      async function fetchCatalogFromSheet(silent) {
+        const url = getScriptUrl();
+        if (!url) {
+          setSyncStatus('غير متصل');
+          return;
+        }
+
+        if (!silent) setSyncStatus('جاري المزامنة...');
+
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+            method: 'GET',
+            redirect: 'follow'
+          });
+          const data = await res.json();
+
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || 'استجابة غير متوقعة من السكربت');
+          }
+
+          const incomingProducts = Array.isArray(data.products) ? data.products : [];
+          products = incomingProducts.map((item, idx) => normalizeProductFromSheet(item, idx));
+
+          if (data.settings && typeof data.settings === 'object') {
+            storeSettings = {
+              storeName: data.settings.storeName || 'ZINA STONE',
+              storeSub: data.settings.storeSub || 'كتالوج الجرانيت الفاخر',
+              currency: data.settings.currency || 'ج.م / م²',
+              logoUrl: data.settings.logoUrl || ''
+            };
+          }
+
+          localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify({ products, storeSettings }));
+          renderBrandLogos();
+          renderCatalog();
+          setSyncStatus('متصل بـ Google Sheets');
+        } catch (err) {
+          console.error('Sheet fetch error:', err);
+          setSyncStatus('تعذر الاتصال بالشيت');
+          if (!silent) {
+            showToast('تعذر جلب البيانات من Google Sheets، تحقق من نشر السكربت');
+          }
+        }
+      }
+
+      async function postToScript(payloadObj) {
+        const url = getScriptUrl();
+        if (!url) {
+          throw new Error('رابط Google Apps Script غير مضبوط');
+        }
+
+        const res = await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payloadObj)
+        });
+
+        const data = await res.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || 'فشلت العملية في Google Sheets');
+        }
+        return data;
+      }
+
+      /* --------------------------------------------------------------------
+         5. CATALOG RENDERING, FILTERING & SCROLL REVEAL
+         -------------------------------------------------------------------- */
+      let revealObserver = null;
+
+      function setupScrollReveal() {
+        if (revealObserver) revealObserver.disconnect();
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        document.querySelectorAll('.stone-card').forEach(card => {
+          revealObserver.observe(card);
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = searchQuery.trim().toLowerCase();
+        return products.filter(item => {
+          const discountVal = Number(item.discount) || 0;
+          const matchesCategory =
+            currentFilter === 'all' ||
+            (currentFilter === 'offers' && discountVal > 0) ||
+            item.category === currentFilter;
+
+          const haystack = [
+            item.nameAr,
+            item.codeEn,
+            item.desc,
+            ...(item.specs || [])
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          const matchesSearch = !q || haystack.includes(q);
+          return matchesCategory && matchesSearch;
+        });
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('stoneGrid');
+        const countEl = document.getElementById('visibleCount');
+        const list = getFilteredProducts();
+        countEl.textContent = list.length;
+
+        if (!list.length) {
+          const msg = products.length === 0
+            ? 'قاعدة بيانات الكتالوج فارغة حالياً — أضف خاماتك من لوحة الإدارة ليتم عرضها هنا.'
+            : 'لا توجد خامات مطابقة للبحث أو التصنيف المحدد.';
+          grid.innerHTML = `
+            <div class="empty-catalog">
+              <p style="font-size: 1.12rem; font-weight: 700; color: var(--ink-charcoal); margin-bottom: 0.35rem;">
+                ${escapeHtml(msg)}
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const unitLabel = storeSettings.currency || 'ج.م / م²';
+
+        grid.innerHTML = list
+          .map((item, idx) => {
+            const discount = Math.min(95, Math.max(0, Number(item.discount) || 0));
+            const basePrice = Number(item.price) || 0;
+            const finalPrice = computeDiscountedPrice(basePrice, discount);
+            const hasImage = Boolean(item.image);
+            const texClass = item.textureClass || 'tex-aswan-black';
+            const staggerMs = Math.min(idx * 65, 390);
+
+            const surfaceHtml = hasImage
+              ? `<img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.nameAr)}" loading="lazy" />`
+              : `<div class="${escapeAttr(texClass)}" style="width: 100%; height: 100%;"></div>`;
+
+            const badgeHtml = item.badge
+              ? `<span class="badge-tag">${escapeHtml(item.badge)}</span>`
+              : '';
+
+            const discountHtml = discount > 0
+              ? `<span class="discount-ribbon">خصم ${discount}%</span>`
+              : '';
+
+            const priceBlockHtml = discount > 0
+              ? `
+                <span class="price-old">${formatPrice(basePrice)}</span>
+                <span class="price-current has-discount">${formatPrice(finalPrice)}</span>
+                <span class="price-unit">${escapeHtml(unitLabel)}</span>
+              `
+              : `
+                <span class="price-current">${formatPrice(basePrice)}</span>
+                <span class="price-unit">${escapeHtml(unitLabel)}</span>
+              `;
+
+            const chipsHtml = (item.specs || [])
+              .slice(0, 3)
+              .map(sp => `<span class="stone-chip">${escapeHtml(sp)}</span>`)
+              .join('');
+
+            return `
+              <article
+                class="stone-card"
+                data-id="${escapeAttr(item.id)}"
+                style="--stagger: ${staggerMs}ms;"
+              >
+                <div class="card-spotlight"></div>
+                <div class="stone-surface">
+                  ${surfaceHtml}
+                  ${badgeHtml}
+                  ${discountHtml}
+                </div>
+                <div class="stone-body">
+                  <div class="stone-head">
+                    <h3 class="stone-name">${escapeHtml(item.nameAr)}</h3>
+                    <span class="stone-code">${escapeHtml(item.codeEn)}</span>
+                  </div>
+                  <p class="stone-desc">${escapeHtml(item.desc)}</p>
+                  <div class="stone-chips">${chipsHtml}</div>
+                  <div class="stone-price-row">
+                    <div>
+                      <span class="price-label">السعر للمتر</span>
+                      ${priceBlockHtml}
+                    </div>
+                    <span class="inspect-pill">معاينة</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        attachCardMotionListeners();
+        setupScrollReveal();
+      }
+
+      /* --------------------------------------------------------------------
+         6. 3D TILT & GOLD SPOTLIGHT MOTION
+         -------------------------------------------------------------------- */
+      function attachCardMotionListeners() {
+        document.querySelectorAll('.stone-card').forEach(card => {
+          const spotlight = card.querySelector('.card-spotlight');
+
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (spotlight) {
+              spotlight.style.setProperty('--mx', `${x}px`);
+              spotlight.style.setProperty('--my', `${y}px`);
+            }
+
+            const rx = ((rect.height / 2 - y) / (rect.height / 2)) * 5.5;
+            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 5.5;
+            card.style.transform = `translateY(-6px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-id');
+            openQuickView(id);
+          });
+        });
+      }
+
+      function setupHeroMedallionMotion() {
+        const heroCard = document.getElementById('heroMedallionCard');
+        if (!heroCard) return;
+
+        heroCard.addEventListener('mousemove', (e) => {
+          const rect = heroCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((rect.height / 2 - y) / (rect.height / 2)) * 12;
+          const ry = ((x - rect.width / 2) / (rect.width / 2)) * 12;
+          heroCard.style.animation = 'none';
+          heroCard.style.transform = `translateY(-5px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.04)`;
+        });
+
+        heroCard.addEventListener('mouseleave', () => {
+          heroCard.style.transform = '';
+          heroCard.style.animation = 'floatMedallion 5.5s ease-in-out infinite';
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         7. QUICK VIEW MODAL
+         -------------------------------------------------------------------- */
+      const quickViewBackdrop = document.getElementById('quickViewBackdrop');
+
+      function openQuickView(id) {
+        const item = products.find(p => p.id === id);
+        if (!item) return;
+
+        const discount = Math.min(95, Math.max(0, Number(item.discount) || 0));
+        const basePrice = Number(item.price) || 0;
+        const finalPrice = computeDiscountedPrice(basePrice, discount);
+        const texClass = item.textureClass || 'tex-aswan-black';
+        const unitLabel = storeSettings.currency || 'ج.م / م²';
+
+        const visualHtml = item.image
+          ? `<img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.nameAr)}" />`
+          : `<div class="${escapeAttr(texClass)}" style="width: 100%; height: 100%;"></div>`;
+
+        document.getElementById('qvTitle').textContent = item.nameAr;
+        document.getElementById('quickViewBody').innerHTML = `
+          <div class="qv-grid">
+            <div class="qv-visual">
+              ${visualHtml}
+              ${discount > 0 ? `<span class="discount-ribbon">خصم ${discount}%</span>` : ''}
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.5rem;">
+                <span class="stone-code">${escapeHtml(item.codeEn)}</span>
+                ${item.badge ? `<span class="stone-chip">${escapeHtml(item.badge)}</span>` : ''}
+              </div>
+              <p style="color: var(--ink-muted); font-size: 0.94rem; margin-bottom: 0.8rem;">
+                ${escapeHtml(item.desc)}
+              </p>
+
+              <div class="qv-specs-list">
+                <div class="qv-spec-box">
+                  <span>التشطيب</span>
+                  <strong>${escapeHtml((item.specs && item.specs[0]) || '—')}</strong>
+                </div>
+                <div class="qv-spec-box">
+                  <span>السمك</span>
+                  <strong>${escapeHtml((item.specs && item.specs[1]) || '—')}</strong>
+                </div>
+                <div class="qv-spec-box">
+                  <span>المنشأ</span>
+                  <strong>${escapeHtml((item.specs && item.specs[2]) || '—')}</strong>
+                </div>
+                <div class="qv-spec-box">
+                  <span>السعر</span>
+                  <strong style="color: ${discount > 0 ? '#b91c1c' : 'var(--gold-deep)'};">
+                    ${discount > 0 ? `<s style="color:#8f8676; font-weight:600; margin-left:5px;">${formatPrice(basePrice)}</s>` : ''}
+                    ${formatPrice(finalPrice)} ${escapeHtml(unitLabel)}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="stone-chips" style="margin-bottom: 0;">
+                ${(item.specs || []).map(s => `<span class="stone-chip">${escapeHtml(s)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        quickViewBackdrop.classList.add('open');
+      }
+
+      document.getElementById('closeQuickViewBtn').addEventListener('click', () => {
+        quickViewBackdrop.classList.remove('open');
+      });
+
+      quickViewBackdrop.addEventListener('click', (e) => {
+        if (e.target === quickViewBackdrop) quickViewBackdrop.classList.remove('open');
+      });
+
+      /* --------------------------------------------------------------------
+         8. HIDDEN ADMIN ACCESS (5 CLICKS WITHIN 2s OR CTRL+SHIFT+A)
+         -------------------------------------------------------------------- */
+      const pinModalBackdrop = document.getElementById('pinModalBackdrop');
+      const adminModalBackdrop = document.getElementById('adminModalBackdrop');
+      let clickTimestamps = [];
+
+      function registerSecretClick() {
+        const now = Date.now();
+        clickTimestamps = clickTimestamps.filter(t => now - t <= 2000);
+        clickTimestamps.push(now);
+        if (clickTimestamps.length >= 5) {
+          clickTimestamps = [];
+          openPinModal();
+        }
+      }
+
+      function openPinModal() {
+        const input = document.getElementById('adminPinInput');
+        input.value = activeAdminPin || localStorage.getItem(STORAGE_KEYS.PIN) || '';
+        pinModalBackdrop.classList.add('open');
+        setTimeout(() => input.focus(), 80);
+      }
+
+      document.getElementById('navBrandTrigger').addEventListener('click', registerSecretClick);
+      document.getElementById('footerBrandTrigger').addEventListener('click', registerSecretClick);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          openPinModal();
+        } else if (e.key === 'Escape') {
+          quickViewBackdrop.classList.remove('open');
+          pinModalBackdrop.classList.remove('open');
+          adminModalBackdrop.classList.remove('open');
+        }
+      });
+
+      document.getElementById('closePinModalBtn').addEventListener('click', () => {
+        pinModalBackdrop.classList.remove('open');
+      });
+
+      pinModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === pinModalBackdrop) pinModalBackdrop.classList.remove('open');
+      });
+
+      document.getElementById('pinForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('adminPinInput').value.trim();
+        if (!entered) return;
+
+        // التحقق الفعلي عبر اختبار الطلب مع السكربت إذا لزم أو قبول الرمز وحفظه للجلسة
+        activeAdminPin = entered;
+        localStorage.setItem(STORAGE_KEYS.PIN, entered);
+        pinModalBackdrop.classList.remove('open');
+        openAdminModal();
+      });
+
+      /* --------------------------------------------------------------------
+         9. ADMIN PANEL LOGIC (SHEETS + DRIVE SYNC)
+         -------------------------------------------------------------------- */
+      function switchAdminTab(tabId) {
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        document.querySelectorAll('.admin-tab-pane').forEach(pane => {
+          pane.style.display = pane.id === tabId ? 'block' : 'none';
+        });
+      }
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
+      });
+
+      document.getElementById('closeAdminModalBtn').addEventListener('click', () => {
+        adminModalBackdrop.classList.remove('open');
+      });
+
+      adminModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === adminModalBackdrop) adminModalBackdrop.classList.remove('open');
+      });
+
+      function openAdminModal() {
+        document.getElementById('scriptUrlInput').value = getScriptUrl();
+        renderAdminList();
+        switchAdminTab('tabProducts');
+        adminModalBackdrop.classList.add('open');
+      }
+
+      function renderAdminList() {
+        const listEl = document.getElementById('adminProductList');
+        if (!products.length) {
+          listEl.innerHTML = `<p style="color: var(--ink-muted); text-align: center; padding: 1.5rem;">لا توجد منتجات في الشيت حالياً.</p>`;
+          return;
+        }
+
+        const unitLabel = storeSettings.currency || 'ج.م / م²';
+
+        listEl.innerHTML = products
+          .map(item => {
+            const disc = Math.min(95, Math.max(0, Number(item.discount) || 0));
+            const price = Number(item.price) || 0;
+            const afterDisc = computeDiscountedPrice(price, disc);
+            const thumbContent = item.image
+              ? `<img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.nameAr)}" style="width:100%;height:100%;object-fit:cover;" />`
+              : `<div class="${escapeAttr(item.textureClass || 'tex-aswan-black')}" style="width:100%;height:100%;"></div>`;
+
+            return `
+              <div class="admin-row" data-row-id="${escapeAttr(item.id)}">
+                <div class="admin-row-info">
+                  <div class="admin-thumb">${thumbContent}</div>
+                  <div>
+                    <div style="font-weight: 800; color: var(--ink-charcoal);">
+                      ${escapeHtml(item.nameAr)}
+                      <span style="font-family:var(--font-en);font-size:0.75rem;color:var(--gold-deep);">(${escapeHtml(item.codeEn)})</span>
+                    </div>
+                    <div style="font-size: 0.82rem; color: var(--ink-muted);">
+                      السعر: <strong>${formatPrice(price)}</strong> ${escapeHtml(unitLabel)}
+                      ${disc > 0 ? `• بعد الخصم: <strong style="color:#b91c1c;">${formatPrice(afterDisc)}</strong>` : ''}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="admin-row-actions">
+                  <label style="font-size: 0.78rem; font-weight: 700; color: var(--ink-slate);">خصم %:</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="95"
+                    step="1"
+                    value="${disc}"
+                    class="royal-input quick-disc-input"
+                    style="width: 72px; padding: 5px 8px; font-size: 0.84rem;"
+                    aria-label="نسبة الخصم"
+                  />
+                  <button type="button" class="btn-mini quick-save-disc-btn">تطبيق الخصم</button>
+                  <button type="button" class="btn-mini edit-prod-btn">تعديل</button>
+                  <button type="button" class="btn-mini danger del-prod-btn">حذف</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('.admin-row').forEach(row => {
+          const id = row.getAttribute('data-row-id');
+
+          row.querySelector('.quick-save-disc-btn').addEventListener('click', async (btnEv) => {
+            const btn = btnEv.currentTarget;
+            const val = Math.min(95, Math.max(0, parseInt(row.querySelector('.quick-disc-input').value, 10) || 0));
+            const target = products.find(p => p.id === id);
+            if (!target) return;
+
+            btn.disabled = true;
+            btn.textContent = 'جاري...';
+            try {
+              await postToScript({
+                action: 'updateDiscount',
+                pin: activeAdminPin,
+                id: target.id,
+                discount: val
+              });
+              await fetchCatalogFromSheet(true);
+              renderAdminList();
+              showToast(val > 0 ? `تم حفظ خصم ${val}% على ${target.nameAr}` : `تم إلغاء الخصم عن ${target.nameAr}`);
+            } catch (err) {
+              showToast(err.message || 'تعذر تحديث الخصم');
+            } finally {
+              btn.disabled = false;
+              btn.textContent = 'تطبيق الخصم';
+            }
+          });
+
+          row.querySelector('.edit-prod-btn').addEventListener('click', () => {
+            const target = products.find(p => p.id === id);
+            if (!target) return;
+            fillFormForEdit(target);
+            switchAdminTab('tabForm');
+          });
+
+          row.querySelector('.del-prod-btn').addEventListener('click', async (btnEv) => {
+            const btn = btnEv.currentTarget;
+            const target = products.find(p => p.id === id);
+            btn.disabled = true;
+            try {
+              await postToScript({
+                action: 'deleteProduct',
+                pin: activeAdminPin,
+                id: id
+              });
+              await fetchCatalogFromSheet(true);
+              renderAdminList();
+              showToast(`تم حذف "${target ? target.nameAr : 'الخامة'}" من الشيت`);
+            } catch (err) {
+              showToast(err.message || 'تعذر حذف الخامة');
+            } finally {
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+
+      /* Image Compression for Drive Upload */
+      function prepareImageFile(file, maxSize, quality, callback) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              }
+            } else if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            callback({
+              dataUrl,
+              name: (file.name ? file.name.replace(/\.[^.]+$/, '') : 'zina-stone') + '.jpg',
+              mimeType: 'image/jpeg'
+            });
+          };
+          img.onerror = () => showToast('تعذر قراءة ملف الصورة');
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function updateFormImagePreview(previewSrc) {
+        const wrap = document.getElementById('prodImagePreviewWrap');
+        const img = document.getElementById('prodImagePreview');
+        if (previewSrc) {
+          img.src = previewSrc;
+          wrap.style.display = 'flex';
+        } else {
+          img.src = '';
+          wrap.style.display = 'none';
+        }
+      }
+
+      function resetProductForm() {
+        document.getElementById('editProductId').value = '';
+        document.getElementById('existingProductImageUrl').value = '';
+        document.getElementById('productForm').reset();
+        document.getElementById('prodDiscount').value = '0';
+        pendingProductImage = { dataUrl: '', name: '', mimeType: 'image/jpeg', removed: false };
+        updateFormImagePreview('');
+      }
+
+      function fillFormForEdit(item) {
+        document.getElementById('editProductId').value = item.id;
+        document.getElementById('existingProductImageUrl').value = item.image || '';
+        document.getElementById('prodNameAr').value = item.nameAr || '';
+        document.getElementById('prodCodeEn').value = item.codeEn || '';
+        document.getElementById('prodCategory').value = item.category || 'dark';
+        document.getElementById('prodBadge').value = item.badge || '';
+        document.getElementById('prodPrice').value = item.price || 0;
+        document.getElementById('prodDiscount').value = item.discount || 0;
+        document.getElementById('prodFinish').value = (item.specs && item.specs[0]) || '';
+        document.getElementById('prodThickness').value = (item.specs && item.specs[1]) || '';
+        document.getElementById('prodOrigin').value = (item.specs && item.specs[2]) || '';
+        document.getElementById('prodTexture').value = item.textureClass || 'tex-aswan-black';
+        document.getElementById('prodDesc').value = item.desc || '';
+        pendingProductImage = { dataUrl: '', name: '', mimeType: 'image/jpeg', removed: false };
+        updateFormImagePreview(item.image || '');
+      }
+
+      document.getElementById('openNewProductFormBtn').addEventListener('click', () => {
+        resetProductForm();
+        switchAdminTab('tabForm');
+      });
+
+      document.getElementById('resetFormBtn').addEventListener('click', resetProductForm);
+
+      document.getElementById('prodImageFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        prepareImageFile(file, 900, 0.82, (prepared) => {
+          pendingProductImage = {
+            dataUrl: prepared.dataUrl,
+            name: prepared.name,
+            mimeType: prepared.mimeType,
+            removed: false
+          };
+          updateFormImagePreview(prepared.dataUrl);
+          showToast('تم تجهيز الصورة لرفعها إلى Google Drive');
+        });
+      });
+
+      document.getElementById('clearProdImageBtn').addEventListener('click', () => {
+        document.getElementById('prodImageFile').value = '';
+        document.getElementById('existingProductImageUrl').value = '';
+        pendingProductImage = { dataUrl: '', name: '', mimeType: 'image/jpeg', removed: true };
+        updateFormImagePreview('');
+      });
+
+      document.getElementById('productForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('saveProductSubmitBtn');
+        const editId = document.getElementById('editProductId').value.trim();
+        const existingImg = document.getElementById('existingProductImageUrl').value.trim();
+
+        const nameAr = document.getElementById('prodNameAr').value.trim();
+        const nameEn = document.getElementById('prodCodeEn').value.trim().toUpperCase();
+        const category = document.getElementById('prodCategory').value;
+        const badge = document.getElementById('prodBadge').value.trim();
+        const price = Math.max(0, parseFloat(document.getElementById('prodPrice').value) || 0);
+        const discount = Math.min(95, Math.max(0, parseInt(document.getElementById('prodDiscount').value, 10) || 0));
+        const finish = document.getElementById('prodFinish').value.trim();
+        const thickness = document.getElementById('prodThickness').value.trim();
+        const origin = document.getElementById('prodOrigin').value.trim();
+        const desc = document.getElementById('prodDesc').value.trim();
+
+        const specs = [finish, thickness, origin].filter(Boolean).join(', ');
+        const finalImageUrl = pendingProductImage.removed ? '' : existingImg;
+
+        const payload = {
+          action: 'saveProduct',
+          pin: activeAdminPin,
+          product: {
+            id: editId || ('STONE-' + Date.now()),
+            nameAr,
+            nameEn,
+            category,
+            badge,
+            desc,
+            price,
+            discount,
+            image: finalImageUrl,
+            specs
+          }
+        };
+
+        if (pendingProductImage.dataUrl) {
+          payload.imageBase64 = pendingProductImage.dataUrl;
+          payload.imageName = pendingProductImage.name;
+          payload.imageMimeType = pendingProductImage.mimeType;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الحفظ والرفع...';
+
+        try {
+          await postToScript(payload);
+          await fetchCatalogFromSheet(true);
+          renderAdminList();
+          resetProductForm();
+          switchAdminTab('tabProducts');
+          showToast(editId ? `تم تحديث "${nameAr}" في Google Sheets` : `تمت إضافة "${nameAr}" إلى Google Sheets`);
+        } catch (err) {
+          showToast(err.message || 'تعذر حفظ الخامة');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'حفظ الخامة في قاعدة البيانات';
+        }
+      });
+
+      /* Script URL Save */
+      document.getElementById('saveScriptUrlBtn').addEventListener('click', async () => {
+        const inputVal = document.getElementById('scriptUrlInput').value.trim();
+        setScriptUrl(inputVal || DEFAULT_SCRIPT_URL);
+        await fetchCatalogFromSheet(false);
+        showToast('تم حفظ رابط الربط السحابي');
+      });
+
+      /* Brand Logo Upload to Drive & Settings */
+      document.getElementById('logoUploadInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        prepareImageFile(file, 420, 0.88, async (prepared) => {
+          try {
+            showToast('جاري رفع الشعار إلى Google Drive...');
+            const res = await postToScript({
+              action: 'uploadLogo',
+              pin: activeAdminPin,
+              imageBase64: prepared.dataUrl,
+              imageName: 'zina-stone-logo.jpg',
+              imageMimeType: prepared.mimeType
+            });
+            storeSettings.logoUrl = res.logoUrl || prepared.dataUrl;
+            renderBrandLogos();
+            showToast('تم تحديث شعار Zina Stone وحفظه في Google Sheets و Drive');
+          } catch (err) {
+            showToast(err.message || 'تعذر رفع الشعار');
+          }
+        });
+      });
+
+      document.getElementById('restoreDefaultLogoBtn').addEventListener('click', async () => {
+        try {
+          await postToScript({
+            action: 'updateSettings',
+            pin: activeAdminPin,
+            settings: { logoUrl: '' }
+          });
+          storeSettings.logoUrl = '';
+          document.getElementById('logoUploadInput').value = '';
+          renderBrandLogos();
+          showToast('تمت استعادة الشعار المدمج');
+        } catch (err) {
+          showToast(err.message || 'تعذر تحديث الشعار');
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         10. FILTER TABS, SEARCH, REFRESH & SCROLL PROGRESS
+         -------------------------------------------------------------------- */
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentFilter = tab.dataset.filter;
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('refreshCatalogBtn').addEventListener('click', () => {
+        fetchCatalogFromSheet(false);
+      });
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        document.getElementById('scrollProgressBar').style.width = `${progress}%`;
+        document.getElementById('navbar').classList.toggle('scrolled', scrollTop > 24);
+      }, { passive: true });
+
+      /* --------------------------------------------------------------------
+         11. INITIALIZATION (EMPTY BY DEFAULT UNTIL LIVE SHEET LOADS)
+         -------------------------------------------------------------------- */
+      renderBrandLogos();
+      renderCatalog();
+      setupHeroMedallionMotion();
+      fetchCatalogFromSheet(false);
+    })();
+  </script>
+</body>
+</html>
